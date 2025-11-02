@@ -1,7 +1,7 @@
 // These procs are the ones that will be called from `index.html`, which is
 // generated from `index_template.html`.
 
-package main_web
+package web
 
 import "base:runtime"
 import "core:c"
@@ -47,5 +47,5 @@ main_end :: proc "c" () {
 @export
 web_window_size_changed :: proc "c" (w: c.int, h: c.int) {
 	context = web_context
-	game.parent_window_size_changed(int(w), int(h))
+	game.resize(int(w), int(h))
 }

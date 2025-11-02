@@ -1,8 +1,10 @@
-package main
+package desktop
 
 import "core:log"
 import "core:os"
 import "core:path/filepath"
+
+import game ".."
 
 main :: proc() {
 	// Set working dir to dir of executable.
@@ -12,11 +14,11 @@ main :: proc() {
 
 	context.logger = log.create_console_logger()
 	
-	init()
+	game.init()
 
-	for should_run() {
-		update()
+	for game.should_run() {
+		game.update()
 	}
 
-	shutdown()
+	game.shutdown()
 }
